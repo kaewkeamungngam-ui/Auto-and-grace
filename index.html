@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9dce8">
+<title>Our Little Love Diary ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;500;600&display=swap');
+:root{--pink:#f5c6d8;--deep:#d8799e;--cream:#fff8f5;--ink:#674653}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;background:#fbe8ef}
+body{margin:0;color:var(--ink);font-family:'Mali',cursive;background:radial-gradient(#fff8 1px,transparent 1.5px),linear-gradient(135deg,#ffeaf1,#f8d8e5);background-size:22px 22px,100% 100%;overflow-x:hidden}
+section{min-height:100svh;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;padding:30px 18px;overflow:hidden}
+.screen{width:min(100%,650px);text-align:center;position:relative;z-index:2}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.35}
+h2{font-size:clamp(1.5rem,5vw,2.3rem)}
+p{font-size:clamp(1rem,3.6vw,1.25rem);line-height:1.9}
+.small{font-size:.9rem;opacity:.8}
+.photo{display:block;max-width:100%;max-height:70svh;object-fit:contain;margin:auto;border-radius:12px;box-shadow:0 14px 35px #8e53632b}
+.heart{position:fixed;z-index:5;pointer-events:none;bottom:-50px;color:#e88baa;animation:floatUp linear forwards;text-shadow:0 3px 8px #e88baa55}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes drop{0%{transform:translateY(-45px);opacity:0}100%{transform:translateY(0);opacity:1}}
+@keyframes shutter{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+/* lock */
+#lock{background:linear-gradient(#f8cddd 0 24%,#fff0f5 24% 74%,#f9dce8 74%)}
+.lock-card{width:min(92vw,440px);margin:auto;background:#fff8f9b8;border:1px solid #fff;border-radius:25px;padding:22px 16px 28px;box-shadow:0 15px 45px #b66b8730}
+.lock-card img{width:100%;max-height:52svh;object-fit:contain;border-radius:4px}
+.unlock{margin:25px auto 0;height:66px;width:min(100%,390px);border-radius:18px;border:3px solid #e8abc3;background:#f1b8ce;position:relative;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;letter-spacing:1px;touch-action:none;overflow:hidden}
+.knob{position:absolute;left:4px;top:4px;width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;color:#df8eae;font-size:2rem;box-shadow:0 3px 8px #9e53652b;transition:left .12s}
+.hint{margin:12px 0 0;font-size:.85rem}
+/* scrapbook */
+.paper{background:#fff3e9;border:1px solid #fff;border-radius:10px;padding:13px;box-shadow:0 14px 35px #865a4b30;transform:rotate(-1deg)}
+.paper img{width:100%;max-height:77svh;object-fit:contain;border-radius:4px}
+.sticker{font-family:'Itim',cursive;color:#cf6f93;font-size:1.5rem;animation:bob 3s infinite}
+/* box */
+.box-wrap{width:min(88vw,430px);margin:25px auto;cursor:pointer;position:relative;perspective:900px}
+.box-lid{height:75px;background:linear-gradient(135deg,#d88d58,#b96f42);border:5px solid #a65c38;border-radius:9px 9px 3px 3px;box-shadow:inset 0 8px 10px #ffffff35;transform-origin:bottom;transition:transform .85s cubic-bezier(.2,.8,.2,1);position:relative;z-index:2}
+.box-lid:after{content:'🎀';font-size:2.6rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.box-body{height:170px;background:linear-gradient(135deg,#d99a66,#b86c43);border:5px solid #a65c38;border-top:0;border-radius:0 0 12px 12px;display:grid;place-items:center;color:#fff8e9;font-size:1.2rem}
+.box-reveal{display:none;margin:18px auto 0;animation:pop .7s both}
+.box-reveal img{width:100%;max-height:58svh;object-fit:contain;border-radius:10px;box-shadow:0 12px 30px #70452c30}
+.opened .box-lid{transform:rotateX(125deg) translateY(-15px)}
+.opened .box-reveal{display:block}
+.opened .box-body{display:none}
+.tap{font-size:.95rem;color:#b96c88}
+/* memories */
+#memories{background:linear-gradient(140deg,#fff8f7,#f5d4e1)}
+.memory-photo{width:min(95vw,600px);max-height:68svh;object-fit:contain;filter:drop-shadow(0 10px 16px #6d34452b)}
+.memory-caption{background:#fff9;border:1px dashed #dc9ab2;border-radius:18px;padding:12px 20px;margin:16px auto;max-width:540px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:none}
+.shutter-flash{position:fixed;inset:0;background:white;z-index:10;pointer-events:none;animation:shutter .55s ease-out forwards}
+.scroll-note{position:absolute;bottom:14px;left:0;right:0;font-size:.85rem;opacity:.65}
+/* anniversary */
+.letter{background:#fff9f5e8;border:1px solid #fff;border-radius:24px;padding:clamp(22px,5vw,40px);box-shadow:0 15px 45px #9b60752b}
+.letter h1{color:#cf6c91}
+.letter p{margin-bottom:22px}
+.music-link{display:inline-flex;align-items:center;gap:9px;background:#e99fba;color:white;text-decoration:none;padding:14px 24px;border-radius:999px;box-shadow:0 7px 0 #c77d9a;font-size:1.05rem;transition:transform .2s}
+.music-link:active{transform:translateY(5px);box-shadow:0 2px 0 #c77d9a}
+.music-link span{font-size:1.3rem}
+.music-image{width:min(90vw,480px);max-height:68svh;object-fit:contain;filter:drop-shadow(0 12px 22px #72505a25)}
+.song-title{background:#fff9;border-radius:18px;padding:12px 20px;display:inline-block;margin:15px auto}
+.footer{font-size:.8rem;opacity:.65;margin-top:18px}
+@media(min-width:700px){section{padding:45px 28px}.lock-card{padding:28px}.box-body{height:190px}}
+</style>
+</head>
+<body>
+<section id="lock">
+ <div class="screen">
+  <div class="lock-card">
+   <div class="sticker">♡ our little love story ♡</div>
+   <img src="assets/01-lockscreen.jpg" alt="รูปคู่ของเรา">
+   <div class="unlock" id="unlock">
+    <div class="knob" id="knob">➜</div><span>slide to unlock</span>
+   </div>
+   <p class="hint">เลื่อนหัวใจไปทางขวาเพื่อเปิดความทรงจำ ♡</p>
+  </div>
+ </div>
+</section>
+<section id="cover">
+ <div class="screen">
+  <p class="sticker">a little box full of memories ✿</p>
+  <div class="paper"><img src="assets/02-scrapbook-cover.jpg" alt="ปกสมุดความทรงจำ"></div>
+  <p class="small">แตะเลื่อนลงไปเปิดเรื่องราวของเรากันนะ</p>
+ </div>
+ <div class="scroll-note">เลื่อนลงเพื่อไปต่อ ♡</div>
+</section>
+<section id="box">
+ <div class="screen">
+  <h2 class="reveal">กล่องใบนี้มีเรื่องราวของเราอยู่ข้างใน 🎁</h2>
+  <div class="box-wrap" id="boxWrap" role="button" tabindex="0" aria-label="เปิดกล่องความทรงจำ">
+   <div class="box-lid"></div><div class="box-body">แตะเพื่อเปิดกล่อง ♡</div>
+   <div class="box-reveal"><img src="assets/03-open-memory-box.jpg" alt="กล่องความทรงจำที่เปิดแล้ว"></div>
+  </div>
+  <p class="tap" id="boxHint">แตะกล่องเบา ๆ สิ 💗</p>
+ </div>
+</section>
+<section id="memories">
+ <div class="screen">
+  <h2 class="reveal">เก็บทุกโมเมนต์ไว้ในใจ 📸</h2>
+  <img class="memory-photo reveal" src="assets/04-polaroid-memories.jpg" alt="ภาพความทรงจำของเรา">
+  <div class="memory-caption reveal"><p>ไม่ว่าจะเป็นวันธรรมดา หรือวันพิเศษ แค่มีเธออยู่ในรูปด้วยกัน ก็กลายเป็นความทรงจำที่น่ารักเสมอ ♡</p></div>
+  <p class="small reveal">หนึ่งภาพแทนความรู้สึกตั้งมากมาย ✨</p>
+ </div>
+ <div class="scroll-note">เลื่อนลงอีกนิดนะ ♡</div>
+</section>
+<section id="anniversary">
+ <div class="screen">
+  <img class="memory-photo reveal" style="max-height:34svh;margin-bottom:14px" src="assets/05-photo-collage.jpg" alt="ภาพรวมความทรงจำของเรา">
+  <div class="letter reveal">
+   <div class="sticker">to my favorite person ♡</div>
+   <h1>อยู่มาครบ 1 ปี<br>จนถึงปีใหม่แล้วนะ❤️💐</h1>
+   <p>ขอให้เธอมีความสุขทุกวันอยู่กับเค้าจากปีนี้ไปจนถึงปีหน้าๆ อยู่ด้วยกันตลอดไป ขอบคุณสำหรับทุกอย่างที่เธอทำให้เค้า เค้ารักเธอน้าา✨💖🥰🎁</p>
+   <a class="music-link" href="#music"><span>♡</span> กดตรงนี้เพื่อฟังเพลงของขวัญ <span>♫</span></a>
+  </div>
+ </div>
+</section>
+<section id="music">
+ <div class="screen">
+  <p class="sticker">a song just for you ♡</p>
+  <img class="music-image reveal" src="assets/06-music-player.jpg" alt="เครื่องเล่นเพลงความทรงจำ">
+  <div class="song-title reveal"><h2 style="margin:0">ของขวัญ</h2><p style="margin:2px 0 0">Musketeers ♡</p></div>
+  <p class="reveal">ขอให้เพลงนี้เป็นของขวัญเล็ก ๆ จากเค้านะ 🎧</p>
+  <a class="music-link reveal" href="https://youtu.be/MG8np3qtgJY?si=V0gpUAqxyXQJ1zxR" target="_blank" rel="noopener"><span>▶</span> เปิดเพลงของขวัญ</a>
+  <div class="footer">made with love, just for you ♡</div>
+ </div>
+</section>
+<script>
+const unlock=document.getElementById('unlock'), knob=document.getElementById('knob');
+let dragging=false,startX=0,done=false;
+function start(e){if(done)return;dragging=true;startX=(e.touches?e.touches[0].clientX:e.clientX);e.preventDefault()}
+function move(e){if(!dragging)return;const x=(e.touches?e.touches[0].clientX:e.clientX)-unlock.getBoundingClientRect().left;const max=unlock.clientWidth-knob.clientWidth-8;knob.style.left=Math.max(4,Math.min(max,x-knob.clientWidth/2))+'px';if(x>unlock.clientWidth*.78){done=true;dragging=false;knob.style.left=max+'px';setTimeout(()=>document.getElementById('cover').scrollIntoView({behavior:'smooth'}),250)}}
+function end(){if(!dragging)return;dragging=false;if(!done)knob.style.left='4px'}
+knob.addEventListener('pointerdown',start);window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);
+knob.addEventListener('touchstart',start,{passive:false});window.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',end);
+const box=document.getElementById('boxWrap');
+function openBox(){box.classList.add('opened');document.getElementById('boxHint').textContent='ความทรงจำของเรา น่ารักที่สุดเลย ♡';}
+box.addEventListener('click',openBox);box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBox()}});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');if(entry.target.closest('#memories')){const f=document.createElement('div');f.className='shutter-flash';document.body.appendChild(f);setTimeout(()=>f.remove(),600)}}}),{threshold:.25});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+function heart(){const h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','💗','✿'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';h.style.animationDuration=(6+Math.random()*6)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),12500)}
+setInterval(heart,650);
+</script>
+</body></html>
